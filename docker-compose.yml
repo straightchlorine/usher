@@ -26,7 +26,7 @@ services:
       retries: 5
 
   nocodb:
-    image: nocodb/nocodb:2026.10.1
+    image: nocodb/nocodb:2026.10.2
     restart: always
     networks:
       - usher-network
@@ -66,7 +66,7 @@ services:
         restart: true
 
   swagger:
-    image: swaggerapi/swagger-ui:v5.35.0
+    image: swaggerapi/swagger-ui:v5.36.0
     networks:
       - usher-network
     ports:
