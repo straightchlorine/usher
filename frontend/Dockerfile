@@ -25,7 +25,15 @@ USER root
 
 # The base image pins nginx=<version> in /etc/apk/world, so an `apk upgrade` doesn't
 # change nginx; `apk add nginx` drops the pin.
-RUN apk add --no-cache --upgrade nginx && apk upgrade --no-cache
+#
+# The build stage is cached independently of the package index, so a cached layer
+# would keep serving the old (vulnerable) apk packages. Referencing an ARG in the
+# RUN makes the layer rehash when the value changes; bump it to pull patched
+# packages (e.g. after a Trivy HIGH in busybox/openssl).
+ARG APK_CACHE_BUST=2026-12-08
+RUN echo "apk cache bust: ${APK_CACHE_BUST}" \
+    && apk add --no-cache --upgrade nginx \
+    && apk upgrade --no-cache
 USER 101
 
 # the build, and the config rendered by the entrypoint (envsubst) at start
