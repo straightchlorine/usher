@@ -14,6 +14,8 @@ docker pull docker.io/straightchlorine/usher-api:latest
 docker pull docker.io/straightchlorine/usher-web:latest
 ```
 
+The [Architecture](architecture.md) page explains what each image does in production.
+
 Tags: `X.Y.Z` and `X.Y` (and `latest` for stable releases). Pre-releases only get their full version.
 
 ## api

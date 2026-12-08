@@ -7,7 +7,9 @@ description: "Every Usher REST endpoint for events, locations, reservations, use
 
 The base path is `/api`. The full OpenAPI spec is [`docs/swagger.yaml`](https://github.com/straightchlorine/usher/blob/master/docs/swagger.yaml) (`docs/swagger.json` is the same spec as JSON). Locally, Swagger UI serves it at [http://localhost:81/docs](http://localhost:81/docs).
 
-Many routes require authentication with role-based permissions (admin, resource owner). Routes using `{id}` operate on a specific resource identified by its ID.
+For how a request travels from the browser to the API, see [Architecture](architecture.md).
+Many routes require authentication with role-based permissions (admin, resource owner).
+Routes using `{id}` operate on a specific resource identified by its ID.
 
 ## Events
 

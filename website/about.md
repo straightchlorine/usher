@@ -8,6 +8,17 @@ description: "Usher is built by Piotr Krzysztof Lis and Jakub Kucharski. A reviv
 Usher began as a university project. Revived and deployed as a working demo.
 It does not include payment processing or other real-world functionality.
 
+## What is in the repository
+
+The repository holds everything the demo runs on:
+
+- the Go REST API, in the repository root (see the [API](api.md) page);
+- the React app and the Cloudflare Worker that serves it, in `frontend/` (see [Architecture](architecture.md));
+- the Kubernetes manifests that Argo CD deploys, in `k8s/`;
+- these docs, in `website/`.
+
+The first commit is from November 2024. The project is under the MIT licence. Run it yourself with [Getting started](getting-started.md), or pull the published [images](images.md).
+
 ## Authors
 
 **Piotr Krzysztof Lis**
