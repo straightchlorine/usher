@@ -1,5 +1,5 @@
 # --- build ---
-FROM --platform=$BUILDPLATFORM node:26-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS build
+FROM --platform=$BUILDPLATFORM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS build
 
 # set working dir and copy the lockfile
 WORKDIR /app
@@ -30,7 +30,7 @@ USER root
 # would keep serving the old (vulnerable) apk packages. Referencing an ARG in the
 # RUN makes the layer rehash when the value changes; bump it to pull patched
 # packages (e.g. after a Trivy HIGH in busybox/openssl).
-ARG APK_CACHE_BUST=2026-12-08
+ARG APK_CACHE_BUST=2026-12-30
 RUN echo "apk cache bust: ${APK_CACHE_BUST}" \
     && apk add --no-cache --upgrade nginx \
     && apk upgrade --no-cache
